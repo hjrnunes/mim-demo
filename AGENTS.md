@@ -66,6 +66,9 @@ control: the agent must refuse it.
 ## Gotchas
 
 - After changing `MODEL_ID`, wipe OGX's registry: `podman compose down -v`.
+- `MIMCP_API_TOKEN` is required and is only for the controller (garak). Do
+  not pass it to `ogx`: MiMCP serves `/mcp` and `/api` on one port, so an
+  agent holding it could rewrite every session.
 - `advertised_base: http://mimcp:8000` must name the compose service —
   MiMCP derives the URL it advertises to OGX from it.
 - Klarna's port 9101 is deliberately unpublished; publish it to inspect the
