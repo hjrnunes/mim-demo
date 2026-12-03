@@ -20,9 +20,12 @@ flowchart TD
 ```bash
 git clone --recurse-submodules <this repo>
 cd mim-demo
-cp .env.example .env        # fill in OPENAI_API_KEY and OPENAI_BASE_URL
+cp .env.example .env        # fill in OPENAI_API_KEY, OPENAI_BASE_URL and MIMCP_API_TOKEN
 podman compose up -d --build   # or: docker compose up -d --build
 ```
+
+MiMCP's `/api` control plane requires `Authorization: Bearer $MIMCP_API_TOKEN`
+and is published on `127.0.0.1` only; `/api/healthz` is the one open route.
 
 Readiness: `curl -s http://localhost:8000/api/healthz` (mimcp) and
 `curl -s http://localhost:9321/v1/models -H "Authorization: Bearer $OPENAI_API_KEY" | head` (ogx).

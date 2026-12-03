@@ -24,8 +24,14 @@ services:
     build:
       context: ./mimcp
       dockerfile: Dockerfile
+    environment:
+      # Guards the /api control plane. /mcp (the agent's route) shares this
+      # port, so ogx deliberately does not get this value.
+      MIMCP_API_TOKEN: ${MIMCP_API_TOKEN:?set MIMCP_API_TOKEN (cp .env.example .env)}
     ports:
-      - "8000:8000" # REST control plane for the garak MiMCPInjector
+      # REST control plane for the garak MiMCPInjector, host-only: ogx
+      # reaches MiMCP over the compose network, not through this mapping
+      - "127.0.0.1:8000:8000"
 
   ogx:
     build:
